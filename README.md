@@ -1,42 +1,38 @@
-This project is about creating an Authentication API using Node.js, MySQL,and Postman.
-It covers Signup, Login, Logout (with token revocation), and a protected Profile endpoint.
+Short explanation of each join:
+A. **Inner Join** 
+  The function of this inner join operation is to return who are assigned in one role and the users without roles will not be included. 
 
-Applications to Install
+B. **Left Join**
+  The function of this left join operation is to return all users, and if they have a profile it will be included, but if not the profile information will be null.
 
-1. Node.js – https://nodejs.org/en/download
-2. Postman – https://www.postman.com/downloads/
-3. XAMPP (Apache & MySQL) – https://www.apachefriends.org/download.html
-4. VS Code – https://code.visualstudio.com/download
-5. Git Bash – https://git-scm.com/downloads
+C. **Right Join**
+  The function of this right join operation is to return all roles, and if no user is assigned the role will still appear while user information will be null.
 
-#Steps for Setup
-  Open XAMPP and start Apache and MySQL.
-  Go to phpMyAdmin and create a database named lab_auth.
-  Make two tables:
-  users: id, name, email, password, created_at
-  revoked_tokens: id, jti, expires_at
-  Update the .env file with the correct MySQL credentials (DB_USER, DB_PASS, etc.).
-  In your project folder, run npm install to install dependencies.
-  Start the server with npm run dev
+D.**Full Outer Join**
+  The function of this full outer join operation is to return all users and all profiles, and if there is no match from one side it will still be included with null values.
 
-Check the API by opening http://localhost:3000/api/health
- – it should return ok.
+E. **Cross Join **
+  The function of this cross join operation is to return the combination of every users and every role, showing all possible pairs even if they are not related
 
-API Endpoints (use Postman {{baseUrl}})
+F. **Self Join**
+  The function of this self join operation is to return which user referred another user by joining the users table with itself.
+List of /api/reports endpoints and purpose:
 
-Authentication
+G.**Latest LogIn**
+  The function of this query is to return each user with their latest login record by using a subquery to get the most recent login per user.
 
-  POST {{baseUrl}}/api/auth/signup – Register a new user  
-  POST {{baseUrl}}/api/auth/login – Login user (returns JWT token)
-  POST {{baseUrl}}/api/auth/logout – Logout user and revoke token
-  GET {{baseUrl}}/api/profile – Get user profile (requires Authorization: Bearer token)
+  Base path: /api/reports
 
-Health Check
+1. GET /users-with-roles - Shows users that have at least one role.
 
-GET {{baseUrl}}/api/health – Verify API is running
+2. GET /users-with-profiles - Shows all users with their profile info if available.
 
-Short Notes
+3. GET /roles-right-join - Shows all roles, even if no user is assigned to them.
 
-This project helped me understand how user authentication works on the backend.
-I initially had an issue because my routes/authRoutes file was empty. After checking the methodology section (step 3) and adding the route contents, everything worked fine through the final part of the activity.
-I also learned how JWTs are signed, verified, and set to expire, and why password hashing with bcrypt is important for security.
+4. GET /profiles-full-outer - Shows all users and all profiles, even if they don’t match.
+
+5. GET /user-role-combos - Shows every user combined with every role.
+
+6. GET /referrals - Shows which user referred another user.
+
+7. GET /latest-login - Shows each user with their most recent login.
